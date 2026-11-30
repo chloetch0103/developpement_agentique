@@ -61,6 +61,15 @@ src/chain/
 tests/            # tests du pipeline
 ```
 
+## Résultats
+
+|                                             | Claude                  | Ollama (qwen-coder)    |
+|---------------------------------------------|-------------------------|------------------------|
+| Gabarit respecté                            | oui                     | oui                    | 
+| Règles inventées présentées comme exigences | non                     | oui (ValueError)       |
+| Hypothèses explicites                       | oui, justifiées         | mal utilisées          | 
+| Cohérence interne                           | contradiction sur $n=0$ | une petite imprécision |
+
 ## Feuille de route
 
 - [x] Squelette du graphe et boucle de correction

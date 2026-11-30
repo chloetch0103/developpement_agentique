@@ -6,3 +6,4 @@ class State(TypedDict):
     spec: str
     code: str
     attempts: int
+    max_attempts: int
