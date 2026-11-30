@@ -1,10 +1,7 @@
 from langgraph.graph import END, START, StateGraph
 
+from chain.nodes.spec import make_spec_node
 from chain.state import State
-
-
-def spec_node(state: State) -> dict:
-    return {"spec": f"Spécification pour {state['task']}"}
 
 
 def coder_node(state: State) -> dict:
@@ -18,14 +15,14 @@ def fake_runner_node(state: State) -> dict:
 
 def attempts_conditions(state: State) -> str:
     attempts = state.get("attempts", 0)
-    if attempts < 2:
+    if attempts < state["max_attempts"]:
         return "coder"
     return END
 
 
-def build_graph():
+def build_graph(llm):
     builder = StateGraph(State)
-    builder.add_node("spec", spec_node)
+    builder.add_node("spec", make_spec_node(llm))
     builder.add_node("coder", coder_node)
     builder.add_node("fake_runner", fake_runner_node)
     builder.add_edge(START, "spec")
@@ -34,9 +31,3 @@ def build_graph():
     builder.add_conditional_edges("fake_runner", attempts_conditions, ["coder", END])
 
     return builder.compile()
-
-
-if __name__ == "__main__":
-    print(build_graph().get_graph().draw_mermaid())
-    for etape in build_graph().stream({"task": "fizzbuzz", "attempts": 0}):
-        print(etape)
